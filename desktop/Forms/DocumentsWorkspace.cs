@@ -105,6 +105,7 @@ namespace VYRON.Desktop
             layout.Controls.Add(status, 0, 3);
 
             Controls.Add(layout);
+            ConfigureFolderPanel(layout);
 
             Shown += async (s, e) => await RefreshDocuments();
         }
@@ -117,7 +118,7 @@ namespace VYRON.Desktop
                 var result = await repo.SendAsync(
                     HttpMethod.Get,
                     "documents/list.php?q=" +
-                    Uri.EscapeDataString(search.Text.Trim())
+                    Uri.EscapeDataString(search.Text.Trim()) + (activeFolder >= 0 ? "&folder_id=" + activeFolder : "")
                 );
 
                 var rows = AuthorizationRepository.Rows(

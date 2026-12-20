@@ -25,6 +25,19 @@ if (!hasPermission($pdo, $userId, "documents.manage_all")) {
     $params[] = $userId;
 }
 
+if (isset($_GET["folder_id"])) {
+    $folderId = filter_var($_GET["folder_id"], FILTER_VALIDATE_INT);
+    if ($folderId === false || $folderId < 0) {
+        sendResponse(400, ["success" => false]);
+    }
+    if ($folderId === 0) {
+        $sql .= " AND folder_id IS NULL";
+    } else {
+        $sql .= " AND folder_id = ?";
+        $params[] = $folderId;
+    }
+}
+
 if ($search !== "") {
     $sql .= " AND original_name LIKE ?";
     $params[] = "%" . $search . "%";

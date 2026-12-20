@@ -74,6 +74,7 @@
     </Compile>
     <Compile Include="Forms\DocumentsWorkspace.cs" />
     <Compile Include="Forms\DocumentsActions.cs" />
+    <Compile Include="Forms\DocumentsFolders.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Models\\UserDetail.cs" />
