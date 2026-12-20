@@ -78,6 +78,7 @@ namespace VYRON.Desktop
                 btnUsers.Location = new Point(15, 100);
                 StyleAction(btnUsers, Color.FromArgb(53, 91, 209));
                 ConfigureAuthorizationNavigation();
+                ConfigureDocumentsNavigation();
 
                 var main = new TableLayoutPanel
                 {
