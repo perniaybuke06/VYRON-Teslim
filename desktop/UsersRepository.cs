@@ -117,6 +117,65 @@ namespace VYRON.Desktop
                 }
             }
         }
+        public sealed class SearchUserRow
+        {
+            public int id { get; set; }
+            public string username { get; set; }
+            public string email { get; set; }
+            public string first_name { get; set; }
+            public string last_name { get; set; }
+            public string status { get; set; }
+        }
+
+        public sealed class SearchResponse
+        {
+            public bool success { get; set; }
+            public string message { get; set; }
+            public int total { get; set; }
+            public int page { get; set; }
+            public int total_pages { get; set; }
+            public List<SearchUserRow> users { get; set; }
+        }
+
+        public async Task<SearchResponse> SearchAsync(
+            string token, string query, string status, int page, int limit)
+        {
+            string url = "http://localhost/vyron/api/users/search.php?q=" +
+                Uri.EscapeDataString(query ?? "") +
+                "&status=" + Uri.EscapeDataString(status ?? "") +
+                "&page=" + page + "&limit=" + limit;
+
+            using (var request = new HttpRequestMessage(HttpMethod.Get, url))
+            {
+                request.Headers.Authorization =
+                    new AuthenticationHeaderValue("Bearer", token);
+
+                using (var response = await client.SendAsync(request))
+                {
+                    if (response.StatusCode == HttpStatusCode.Unauthorized)
+                        throw new InvalidOperationException("Oturum geçersiz. Yeniden giriş yap.");
+
+                    if (response.StatusCode == HttpStatusCode.Forbidden)
+                        throw new InvalidOperationException("Kullanıcıları görüntüleme yetkin yok.");
+
+                    var type = response.Content.Headers.ContentType;
+                    if (type == null || type.MediaType != "application/json")
+                        throw new InvalidOperationException("Sunucu geçerli JSON yanıtı göndermedi.");
+
+                    var result = new JavaScriptSerializer().Deserialize<SearchResponse>(
+                        await response.Content.ReadAsStringAsync());
+
+                    if (result == null || !result.success || !response.IsSuccessStatusCode ||
+                        result.users == null)
+                        throw new InvalidOperationException(
+                            result == null ? "Arama sonucu alınamadı." :
+                            result.message ?? "Arama sonucu alınamadı.");
+
+                    return result;
+                }
+            }
+        }
+
         public async Task<List<UserRow>> ListAsync(string token)
         {
             using (var request = new HttpRequestMessage(HttpMethod.Get,

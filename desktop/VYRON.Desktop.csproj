@@ -76,6 +76,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="UserDetail.cs" />
     <Compile Include="UsersRepository.cs" />
+    <Compile Include="AuthorizationWorkspace.cs" />
     <Compile Include="UsersService.cs" />
     <Compile Include="UserValidator.cs" />
     <EmbeddedResource Include="AddUsersForm.resx">
