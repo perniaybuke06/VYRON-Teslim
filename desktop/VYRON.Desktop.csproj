@@ -47,48 +47,48 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AddUsersForm.cs">
+    <Compile Include="Forms\\AddUsersForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AddUsersForm.Designer.cs">
+    <Compile Include="Forms\\AddUsersForm.Designer.cs">
       <DependentUpon>AddUsersForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="AuthRepository.cs" />
-    <Compile Include="DashboardForm.cs">
+    <Compile Include="Repositories\\AuthRepository.cs" />
+    <Compile Include="Forms\\DashboardForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="DashboardForm.Designer.cs">
+    <Compile Include="Forms\\DashboardForm.Designer.cs">
       <DependentUpon>DashboardForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="EditUserForm.cs">
+    <Compile Include="Forms\\EditUserForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="EditUserForm.Designer.cs">
+    <Compile Include="Forms\\EditUserForm.Designer.cs">
       <DependentUpon>EditUserForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Form1.cs">
+    <Compile Include="Forms\\Form1.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form1.Designer.cs">
+    <Compile Include="Forms\\Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="UserDetail.cs" />
-    <Compile Include="UsersRepository.cs" />
-    <Compile Include="AuthorizationWorkspace.cs" />
-    <Compile Include="UsersService.cs" />
-    <Compile Include="UserValidator.cs" />
-    <EmbeddedResource Include="AddUsersForm.resx">
+    <Compile Include="Models\\UserDetail.cs" />
+    <Compile Include="Repositories\\UsersRepository.cs" />
+    <Compile Include="Forms\\AuthorizationWorkspace.cs" />
+    <Compile Include="Services\\UsersService.cs" />
+    <Compile Include="Validators\\UserValidator.cs" />
+    <EmbeddedResource Include="Forms\\AddUsersForm.resx">
       <DependentUpon>AddUsersForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="DashboardForm.resx">
+    <EmbeddedResource Include="Forms\\DashboardForm.resx">
       <DependentUpon>DashboardForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="EditUserForm.resx">
+    <EmbeddedResource Include="Forms\\EditUserForm.resx">
       <DependentUpon>EditUserForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Form1.resx">
+    <EmbeddedResource Include="Forms\\Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">

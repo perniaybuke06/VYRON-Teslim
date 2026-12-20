@@ -20,4 +20,4 @@ Thumbs.db
 Desktop.ini
 /config/database.php
 
-!/schema.sql
+!/database/schema.sql
