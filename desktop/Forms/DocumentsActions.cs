@@ -25,6 +25,8 @@ namespace VYRON.Desktop
 
         private void AddDocumentActions(FlowLayoutPanel panel)
         {
+            panel.Controls.Add(DocumentButton("Önizle", Color.DarkSlateBlue, PreviewDocument));
+            panel.Controls.Add(DocumentButton("Ad değiştir", Color.SteelBlue, RenameDocument));
             panel.Controls.Add(DocumentButton(
                 "Dosya yükle", Color.SeaGreen, UploadDocument));
 
@@ -114,6 +116,8 @@ namespace VYRON.Desktop
                 {
                     content.Add(new StreamContent(stream),
                         "file", info.Name);
+
+                    content.Add(new StringContent(Math.Max(0L, activeFolder).ToString()), "folder_id");
 
                     request.Content = content;
 

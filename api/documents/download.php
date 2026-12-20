@@ -1,5 +1,9 @@
 <?php
 declare(strict_types=1);
+ob_start();
+ini_set("display_errors", "0");
+ini_set("zlib.output_compression", "0");
+
 
 require_once __DIR__ . "/../../config/database.php";
 require_once __DIR__ . "/../../includes/document_storage.php";
@@ -28,6 +32,11 @@ if (!is_file($path) || !is_readable($path)) {
 }
 
 documentLog($pdo, $userId, "document.download", $id);
+
+while (ob_get_level() > 0) {
+    ob_end_clean();
+}
+clearstatcache(true, $path);
 
 header("Content-Type: application/octet-stream");
 header("X-Content-Type-Options: nosniff");

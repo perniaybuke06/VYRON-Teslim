@@ -10,6 +10,17 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
 $user = documentAuthorize($pdo, "documents.upload");
 $userId = (int)$user["id"];
+$folderId = filter_var($_POST["folder_id"] ?? 0, FILTER_VALIDATE_INT);
+if ($folderId === false || $folderId < 0) {
+    sendResponse(400, ["success" => false]);
+}
+if ($folderId > 0) {
+    $check = $pdo->prepare("SELECT id FROM document_folders WHERE id = ? AND owner_id = ?");
+    $check->execute([$folderId, $userId]);
+    if (!$check->fetch()) {
+        sendResponse(404, ["success" => false, "message" => "Klasor bulunamadi."]);
+    }
+}
 $file = $_FILES["file"] ?? null;
 
 if (!$file || $file["error"] !== UPLOAD_ERR_OK ||
@@ -65,12 +76,12 @@ try {
 
     $stmt = $pdo->prepare(
         "INSERT INTO documents
-        (owner_id, original_name, storage_name, mime_type, file_size)
-        VALUES (?, ?, ?, ?, ?)"
+        (owner_id, folder_id, original_name, storage_name, mime_type, file_size)
+        VALUES (?, ?, ?, ?, ?, ?)"
     );
 
     $stmt->execute([
-        $userId, $name, $storageName, $mime, $size
+        $userId, $folderId ?: null, $name, $storageName, $mime, $size
     ]);
 
     $id = (int)$pdo->lastInsertId();
